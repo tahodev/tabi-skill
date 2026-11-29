@@ -32,6 +32,11 @@ class MaterializeTests(unittest.TestCase):
                 self.fail('URL extraction removed a placeholder closing brace: ' + url)
         self.assertTrue(any(url.endswith('serviceKey={KEY}') for url in check_urls.items))
 
+    def test_url_extraction_stops_at_newlines(self):
+        text = 'https://example.test/one\n- next item\nhttps://example.test/two\tend'
+        self.assertEqual(check_urls.url_re.findall(text),
+                         ['https://example.test/one', 'https://example.test/two'])
+
     def test_literal_url_is_unchanged(self):
         url = 'https://example.test/?literal=20260919&encoded=%24%7BKEY%7D'
         self.assertEqual(check_urls.materialize(url), url)
