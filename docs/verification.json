@@ -54,9 +54,9 @@
     "korea-emergency": {
       "status": "live-data-verified",
       "kind": "static",
-      "verified_on": "2026-10-28",
+      "verified_on": "2026-11-29",
       "review_days": 30,
-      "note": "公式ページ(観光公社・保健福祉部・在韓日本国大使館)の掲載内容と照合。電話番号は毎月、住所・受付時間は四半期ごとに再確認"
+      "note": "観光公社・KDCA・法務部・保健福祉部・在韓日本国大使館の公式掲載を照合。1339の現行疾病相談と119救急を区別。電話発信なし。"
     },
     "korea-etiquette": {
       "status": "live-data-verified",
