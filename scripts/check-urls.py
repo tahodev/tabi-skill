@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
 from pathlib import Path
 import json, re, subprocess, sys
 root=Path(__file__).resolve().parents[1]
 MAX_WORKERS=8; TIMEOUT=20
 WARN_HOSTS={'www.kr.emb-japan.go.jp', 'culture.seoul.go.kr', 'kr.emb-japan.go.jp', 'emb-japan.go.jp', 'www.koreaexim.go.kr', 'www.kma.go.kr', 'data.seoul.go.kr', 'www.airport.kr', 'japanese.visitkorea.or.kr', 'www.mohw.go.kr', 'odp.airport.kr', 'ecos.bok.or.kr', 'koreaexim.go.kr', 'www.arex.or.kr', 'swopenapi.seoul.go.kr', 'apis.data.go.kr', 'openapi.tago.go.kr', 'arex.or.kr', 'openapi.seoul.go.kr', 'data.go.kr', 'www.safetydata.go.kr', 'safetydata.go.kr', 'api.data.go.kr'}
 OPENAPI_HOSTS={'odp.airport.kr', 'ecos.bok.or.kr', 'koreaexim.go.kr', 'swopenapi.seoul.go.kr', 'apis.data.go.kr', 'openapi.tago.go.kr', 'openapi.seoul.go.kr', 'data.go.kr', 'www.safetydata.go.kr', 'safetydata.go.kr', 'api.data.go.kr'}
-url_re=re.compile(r'https?://[^ )"`\'。，、；：（）<>]+')
+url_re=re.compile(r'https?://[^\s)"`\'。，、；：（）<>]+')
 placeholders={'KEY':'INVALID_CI_KEY','SEOUL_KEY':'sample','KEXIM_KEY':'INVALID_CI_KEY','ECOS_KEY':'sample','CONTENT_ID':'126508','STATION_ID':'SUB0002','STN_ID':'108','TM_SEQ':'1','DEP_ID':'NAEK010','ARR_ID':'NAEK300','LON':'126.9780','LAT':'37.5665','START':'20260901','END':'20260930','AREA_NM':'%EB%AA%85%EB%8F%99','BASE_DATE':'20260919','TRAVEL_DATE':'20260919','RATE_DATE':'20260919','MONTH':'2026-09','TM_FC':'202609190600','CWA_API_KEY':'INVALID_CI_KEY'}
 items={}
 for path in root.glob('*/SKILL.md'):
@@ -26,7 +27,30 @@ def materialize(url):
 def host(url): return re.match(r'https?://([^/:]+)',url).group(1).lower()
 def warning_host(h): return any(h==x or h.endswith('.'+x) for x in WARN_HOSTS)
 def openapi_host(h): return any(h==x or h.endswith('.'+x) for x in OPENAPI_HOSTS)
+class VisibleTextParser(HTMLParser):
+    """Exclude asset URLs and script/style data from HTML error detection."""
+    def __init__(self):
+        super().__init__()
+        self.hidden = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
 def api_error(body):
+    if re.match(r'\s*(?:<!doctype\s+html|<html\b)', body, re.I):
+        parser = VisibleTextParser()
+        parser.feed(body)
+        body = ' '.join(parser.parts)
     pats=[r'ERROR-[0-9]+',r'"(?:resultCode|returnCode)"\s*:\s*"?(?!00\b|INFO-000\b|0\b)([A-Z0-9_-]+)',r'<resultCode>\s*(?!00<)([^<]+)']
     for p in pats:
         m=re.search(p,body,re.I)
