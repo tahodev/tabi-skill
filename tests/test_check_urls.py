@@ -37,6 +37,20 @@ class MaterializeTests(unittest.TestCase):
         self.assertEqual(check_urls.url_re.findall(text),
                          ['https://example.test/one', 'https://example.test/two'])
 
+    def test_html_assets_and_script_are_not_api_errors(self):
+        body = ('<!doctype html><html><body><h1>Dataset</h1>'
+                '<main class="error-404-wrap"><img src="/error-404.png"></main>'
+                '<script>const example = {"resultCode":"ERROR-500"};</script>'
+                '<style>.error-404-wrap { display: none; }</style></body></html>')
+        self.assertIsNone(check_urls.api_error(body))
+
+    def test_actual_error_responses_are_still_detected(self):
+        for body in ('{"resultCode":"ERROR-500"}',
+                     '<response><resultCode>99</resultCode></response>',
+                     '<html><body><p>ERROR-404</p></body></html>'):
+            with self.subTest(body=body):
+                self.assertIsNotNone(check_urls.api_error(body))
+
     def test_literal_url_is_unchanged(self):
         url = 'https://example.test/?literal=20260919&encoded=%24%7BKEY%7D'
         self.assertEqual(check_urls.materialize(url), url)

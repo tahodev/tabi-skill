@@ -50,4 +50,4 @@ metadata:
 
 ## English summary
 
-Static emergency contacts for Korea: police112, fire/ambulance119, tourist help1330(Japanese,07:00-24:00KST), immigration1345(weekdays09:00-22:00,Japanese until18:00), and KDCA1339(disease/infection advice,24/7). The2013transfer of emergency medical advice to119does not mean the current1339service is abolished. For an ambulance call119. Embassy consular line:+82-2-739-7400,with after-hours emergency routing. Overseas dialing varies by service;do not add+82-2to112/119. Official sources rechecked2026-11-29;no calls were placed.
+Static emergency contacts for Korea: police 112, fire/ambulance 119, tourist help 1330 (Japanese, 07:00-24:00 KST), immigration 1345 (weekdays 09:00-22:00, Japanese until 18:00), and KDCA 1339 (disease/infection advice, 24/7). The 2013 transfer of emergency medical advice to 119 does not mean the current 1339 service is abolished. For an ambulance, call 119. Embassy consular line: +82-2-739-7400, with after-hours emergency routing. Overseas dialing varies by service; do not add +82-2 to 112/119. Official sources rechecked 2026-11-29; no calls were placed.

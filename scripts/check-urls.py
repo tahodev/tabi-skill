@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from html.parser import HTMLParser
 from pathlib import Path
 import json, re, subprocess, sys
 root=Path(__file__).resolve().parents[1]
@@ -26,7 +27,30 @@ def materialize(url):
 def host(url): return re.match(r'https?://([^/:]+)',url).group(1).lower()
 def warning_host(h): return any(h==x or h.endswith('.'+x) for x in WARN_HOSTS)
 def openapi_host(h): return any(h==x or h.endswith('.'+x) for x in OPENAPI_HOSTS)
+class VisibleTextParser(HTMLParser):
+    """Exclude asset URLs and script/style data from HTML error detection."""
+    def __init__(self):
+        super().__init__()
+        self.hidden = 0
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ('script', 'style'):
+            self.hidden += 1
+
+    def handle_endtag(self, tag):
+        if tag in ('script', 'style') and self.hidden:
+            self.hidden -= 1
+
+    def handle_data(self, data):
+        if not self.hidden:
+            self.parts.append(data)
+
 def api_error(body):
+    if re.match(r'\s*(?:<!doctype\s+html|<html\b)', body, re.I):
+        parser = VisibleTextParser()
+        parser.feed(body)
+        body = ' '.join(parser.parts)
     pats=[r'ERROR-[0-9]+',r'"(?:resultCode|returnCode)"\s*:\s*"?(?!00\b|INFO-000\b|0\b)([A-Z0-9_-]+)',r'<resultCode>\s*(?!00<)([^<]+)']
     for p in pats:
         m=re.search(p,body,re.I)
