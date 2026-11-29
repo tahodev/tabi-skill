@@ -11,7 +11,7 @@
     "arex-timetable": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-19"
+      "verified_on": "2026-11-29"
     },
     "incheon-airport": {
       "status": "endpoint-confirmed",

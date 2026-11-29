@@ -9,13 +9,13 @@ metadata:
 
 # arex-timetable
 
-空港鉄道(AREX)公式サイトが公開する直通列車の時刻表を照会する。公式ページは2026-09-19 に検証環境から取得でき、平日・休日の時刻表データを確認した。キー不要。公式ページをその都度読む方式なので、固定時刻をこのスキルに複製しない。
+空港鉄道(AREX)公式サイトが公開する直通列車の時刻表を照会する。公式ページは2026-11-29にブラウザと本文取得で確認し、平日・休日の時刻表データを確認した。キー不要。公式ページをその都度読む方式なので、固定時刻をこのスキルに複製しない。
 
-公式時刻表: https://www.arex.or.kr/express/info.do?menuNo=MN201503300000000002&langCd=en_US&device=Normal
+公式時刻表: https://www.airportrailroad.com/train/express/info
 
 ## 基本の流れ
 
-1. 公式ページを取得する。
+1. 公式ページを取得する。本文取得で表が出ない場合はブラウザで開く。
 2. 利用日が平日か休日かを確認する。
 3. 方向(ソウル駅発 / 空港T2発)と乗降駅(T1/T2)に合う列を読む。
 4. 出発時刻だけでなく到着時刻も伝える。
@@ -34,4 +34,4 @@ metadata:
 
 ## English summary
 
-Reads the current official AREX Express timetable page for Seoul Station and Incheon Airport T1/T2. The page and weekday/holiday table data were reachable on 2026-09-19. No key required; do not hard-code times. The separate odp.airport.kr API was unreachable from the verification environment.
+Reads the current official AREX Express timetable page for Seoul Station and Incheon Airport T1/T2. The current passenger-site page and weekday/holiday table data were verified through a browser and readable-page fetch on 2026-11-29. If a plain fetch does not expose the table, use a browser. No key required; do not hard-code times. The separate odp.airport.kr API was unreachable from the verification environment.
