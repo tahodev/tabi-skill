@@ -228,22 +228,22 @@
     "seoul-bike": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-14"
+      "verified_on": "2026-12-11"
     },
     "seoul-crowd": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-14"
+      "verified_on": "2026-12-11"
     },
     "seoul-events": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-14"
+      "verified_on": "2026-12-11"
     },
     "seoul-subway": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-22",
+      "verified_on": "2026-12-11",
       "note": "realtimePosition / realtimeStationArrival をサンプルキーで実測。2026-10-28 に時刻表系3サービス(駅名検索・駅時刻表・終電)もサンプルキーで実データ取得",
       "fixtures": [
         {
@@ -267,7 +267,7 @@
     "seoul-wifi": {
       "status": "live-data-verified",
       "kind": "api",
-      "verified_on": "2026-09-19"
+      "verified_on": "2026-12-11"
     },
     "korea-tax-refund": {
       "status": "live-data-verified",
